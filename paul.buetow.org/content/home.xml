@@ -4,7 +4,11 @@
   <text>Welcome to my small humble website.</text>
   <enumeration>
     <enumitem>
-      <noop>My Github page: </noop>
+      <noop>My Codeberg page: </noop>
+      <hyperlink>http://codeberg.org/snonux</hyperlink>
+    </enumitem>
+    <enumitem>
+      <noop>My Github page (most stuff moved to Codeberg though):</noop>
       <hyperlink>http://github.com/snonux</hyperlink>
     </enumitem>
     <enumitem>
