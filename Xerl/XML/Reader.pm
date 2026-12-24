@@ -18,6 +18,9 @@ use Xerl::Base;
 use Xerl::XML::Element;
 use Xerl::XML::SAXHandler;
 
+# Returns 0 if the XML file exists and -1 if not, same as FileIO::fslurp. The
+# callers compare with -1 to end the request instead of calling parse, which
+# would treat a missing file as a URL and die.
 sub open {
   my $self = shift;
 
@@ -25,7 +28,7 @@ sub open {
     return 0;
   }
   else {
-    return 1;
+    return -1;
   }
 }
 

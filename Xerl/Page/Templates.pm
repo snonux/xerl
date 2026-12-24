@@ -106,6 +106,10 @@ sub parse {
     my $bodycontent = Xerl::Page::Content->new( config => $config );
     $bodycontent->parse();
 
+    # The page has no XML file. Stop before the template is rendered, as an empty
+    # page would be written to the cache and served to all later requests.
+    return undef if $config->finish_request_exists();
+
     my $templatepath =
       $config->get_hostpath() . "templates/" . $config->get_template() . '.xml';
 
@@ -119,6 +123,9 @@ sub parse {
 
     my $templatecontent = Xerl::Page::Content->new( config => $config );
     $templatecontent->parse();
+
+    # The template has no XML file, so there is nothing to render or to cache.
+    return undef if $config->finish_request_exists();
 
     $self->set_array( $templatecontent->get_content() );
     $config->set_content( $bodycontent->get_content() );
