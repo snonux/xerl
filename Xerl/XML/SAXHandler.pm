@@ -33,10 +33,7 @@ sub start_element {
   my ( $self, $doc ) = @_;
   my $x = $self->{xerl};
 
-  if ( defined $x->{current} ) {
-    push @{ $x->{stack} }, $x->{current};
-    $x->{root} = $x->{current} unless defined $x->{root};
-  }
+  push @{ $x->{stack} }, $x->{current} if defined $x->{current};
 
   my %params = map { $_->{Name} => $_->{Value} } values %{ $doc->{Attributes} };
 
@@ -48,6 +45,10 @@ sub start_element {
   $x->{current}->set_name($name);
   $x->{current}->set( "flag_$_", 1 ) for @flags;
   $x->{current}->set_params( \%params ) if %params;
+
+  # The first element is the root. Set it here and not when its first child
+  # starts, as a root without children would never be set then.
+  $x->{root} = $x->{current} unless defined $x->{root};
 
   ${ $x->{stack} }[-1]->push_array( $x->{current} ) if @{ $x->{stack} };
 
