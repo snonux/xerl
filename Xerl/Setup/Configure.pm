@@ -148,15 +148,19 @@ sub eval {
   return $val;
 }
 
+# Sets a config value for each child of the <variables> section. The section is
+# optional, so the config stays as it is if there is none or if it is empty.
 sub insertxmlvars {
   my $self    = $_[0];
   my $element = $_[1];
 
   $element = $element->starttag('variables');
 
+  # starttag returns undef for a missing section. An empty one has no children,
+  # and get_array returns an empty string instead of an array reference then.
   return $self
     unless defined $element
-      or $element->get_array() eq 'ARRAY';
+    and ref $element->get_array() eq 'ARRAY';
 
   my $text;
   for ( @{ $element->get_array() } ) {
